@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ABSOLUTE 영어 | 중1 동아(이병민) 단어 퀴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--card:#161624;--card2:#1c1c2e;--border:#252540;--accent:#6c63ff;--accent2:#ff6584;--gold:#ffd700;--green:#00e676;--red:#ff4d6d;--blue:#40c4ff;--text:#eeeeff;--muted:#6b6b9a;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 10%,rgba(108,99,255,.12) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 85% 80%,rgba(255,101,132,.08) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.header{position:sticky;top:0;z-index:200;background:rgba(8,8,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 16px 8px;display:flex;align-items:center;justify-content:space-between;}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;background:linear-gradient(90deg,#8b80ff,#c471ed,#f7971e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:2px;}
+.header-school{font-size:11px;color:var(--accent);font-weight:700;background:rgba(108,99,255,.15);padding:4px 10px;border-radius:20px;border:1px solid rgba(108,99,255,.3);}
+.screen{display:none;position:relative;z-index:1;padding:20px 16px 80px;max-width:600px;margin:0 auto;}
+.screen.active{display:block;}
+.home-hero{text-align:center;padding:22px 0 16px;}
+.home-title{font-size:22px;font-weight:900;line-height:1.3;}
+.home-title .hl{color:#8b80ff;}
+.home-desc{color:var(--muted);font-size:12px;line-height:1.7;margin-top:6px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#8b80ff;line-height:1;}
+.stat-label{font-size:10px;color:var(--muted);margin-top:3px;}
+.section-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin:14px 0 8px;}
+.lesson-group-title{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px;}
+.lesson-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.lesson-btn{padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lesson-btn.active{border-color:var(--accent);background:rgba(108,99,255,.15);color:#8b80ff;}
+.type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+.type-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:12px 10px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.type-card.selected{border-color:var(--accent);background:rgba(108,99,255,.12);}
+.type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--type-color,var(--accent));opacity:0;transition:opacity .2s;}
+.type-card.selected::before{opacity:1;}
+.type-badge{font-family:'Space Mono',monospace;font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--type-color,var(--accent));display:inline-block;margin-bottom:5px;}
+.type-name{font-size:11px;font-weight:700;}
+.type-desc{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.3;}
+.type-check{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:var(--accent);display:none;align-items:center;justify-content:center;font-size:9px;}
+.type-card.selected .type-check{display:flex;}
+.count-row{display:flex;gap:8px;}
+.count-btn{flex:1;padding:10px 6px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.count-btn.active{border-color:var(--gold);background:rgba(255,215,0,.1);color:var(--gold);}
+.start-btn{width:100%;padding:15px;border-radius:16px;border:none;background:linear-gradient(135deg,#6c63ff,#c471ed);color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:18px;letter-spacing:2px;box-shadow:0 4px 30px rgba(108,99,255,.35);transition:transform .15s;}
+.start-btn:active{transform:scale(.97);}
+.retry-home-btn{width:100%;padding:12px;border-radius:14px;border:2px solid rgba(255,101,132,.4);background:rgba(255,101,132,.08);color:var(--accent2);font-size:13px;font-weight:700;cursor:pointer;margin-top:10px;}
+.quiz-header{margin-bottom:14px;}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.quiz-type-badge{font-family:'Space Mono',monospace;font-size:10px;padding:3px 10px;border-radius:8px;background:rgba(108,99,255,.2);color:#8b80ff;border:1px solid rgba(108,99,255,.3);}
+.quiz-progress-text{font-size:12px;color:var(--muted);}
+.progress-track{height:4px;background:var(--border);border-radius:4px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6c63ff,#c471ed);border-radius:4px;transition:width .4s ease;}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px 20px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden;}
+.word-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6c63ff,#c471ed,#f7971e);}
+.word-lesson-tag{font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px;}
+.lesson-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+.word-main{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:#fff;line-height:1.2;}
+.word-pos{font-size:11px;color:var(--accent);margin-top:4px;letter-spacing:1px;}
+.word-sub{font-size:14px;color:var(--muted);margin-top:6px;}
+.speak-btn{background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);border-radius:20px;padding:5px 14px;color:#8b80ff;font-size:12px;cursor:pointer;margin-top:10px;display:inline-flex;align-items:center;gap:5px;transition:all .2s;}
+.speak-btn:active{transform:scale(.95);}
+.choices{display:flex;flex-direction:column;gap:9px;}
+.choice-btn{padding:13px 16px;border-radius:14px;border:2px solid var(--border);background:var(--card2);color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;cursor:pointer;text-align:left;line-height:1.5;transition:all .15s;}
+.choice-btn:active{transform:scale(.98);}
+.choice-btn.correct{border-color:var(--green);background:rgba(0,230,118,.12);color:var(--green);}
+.choice-btn.wrong{border-color:var(--red);background:rgba(255,77,109,.12);color:var(--red);}
+.choice-btn.disabled{pointer-events:none;opacity:.5;}
+.choice-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-right:7px;}
+.feedback-bar{padding:11px 16px;border-radius:13px;margin-top:10px;display:none;font-size:13px;font-weight:700;text-align:center;}
+.feedback-bar.show{display:block;}
+.feedback-bar.correct{background:rgba(0,230,118,.12);color:var(--green);border:1px solid rgba(0,230,118,.3);}
+.feedback-bar.wrong{background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.3);}
+.next-btn{width:100%;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,#6c63ff,#c471ed);color:#fff;font-size:14px;font-weight:900;cursor:pointer;margin-top:12px;letter-spacing:1px;display:none;}
+.next-btn.show{display:block;}
+.result-hero{text-align:center;padding:24px 0 18px;}
+.result-score{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:1;background:linear-gradient(135deg,#ffd700,#ff9500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.result-label{font-size:14px;color:var(--muted);margin-top:4px;}
+.result-grade{font-size:24px;font-weight:900;margin-top:8px;}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;}
+.result-stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center;}
+.result-stat-num{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;}
+.result-stat-num.g{color:var(--green);}.result-stat-num.r{color:var(--red);}.result-stat-num.b{color:var(--blue);}
+.result-stat-label{font-size:10px;color:var(--muted);margin-top:3px;}
+.wrong-item{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:12px;padding:11px 14px;margin-bottom:7px;}
+.wrong-word{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;}
+.wrong-meaning{font-size:12px;color:var(--muted);margin-top:3px;}
+.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+.btn-primary{padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#6c63ff,#c471ed);color:#fff;font-size:14px;font-weight:900;cursor:pointer;letter-spacing:1px;}
+.btn-secondary{padding:12px;border-radius:14px;border:2px solid var(--border);background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;}
+.btn-retry{padding:12px;border-radius:14px;border:2px solid rgba(255,101,132,.4);background:rgba(255,101,132,.08);color:var(--accent2);font-size:13px;font-weight:700;cursor:pointer;}
+.footer{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,16,.95);border-top:1px solid var(--border);padding:7px 16px;text-align:center;font-size:9px;color:var(--muted);letter-spacing:1px;z-index:100;}
+.footer span{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="header">
+  <div><div class="brand-name">ABSOLUTE</div><div class="brand-sub">전문 단과 학원</div></div>
+  <div class="header-school">중1 동아(이병민) 1~8과</div>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="home-title">단어 퀴즈<br><span class="hl">Lesson 1 – 8</span></div>
+    <div class="home-desc">동아출판 이병민 | 중학교 1학년<br>2022 개정 교육과정</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num" id="stat-total">0</div><div class="stat-label">전체 단어</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-wrong" style="color:#ff4d6d">0</div><div class="stat-label">오답 단어</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-done" style="color:#00e676">0</div><div class="stat-label">완료 횟수</div></div>
+  </div>
+
+  <div class="section-label">과 선택 <span style="font-size:9px;color:var(--muted);font-weight:400;letter-spacing:0">복수 선택 가능</span></div>
+  <div class="lesson-row">
+    <div class="lesson-btn active" data-lesson="1" onclick="toggleLesson('1',this)">1과</div>
+    <div class="lesson-btn" data-lesson="2" onclick="toggleLesson('2',this)">2과</div>
+    <div class="lesson-btn" data-lesson="3" onclick="toggleLesson('3',this)">3과</div>
+    <div class="lesson-btn" data-lesson="4" onclick="toggleLesson('4',this)">4과</div>
+    <div class="lesson-btn" data-lesson="5" onclick="toggleLesson('5',this)">5과</div>
+    <div class="lesson-btn" data-lesson="6" onclick="toggleLesson('6',this)">6과</div>
+    <div class="lesson-btn" data-lesson="7" onclick="toggleLesson('7',this)">7과</div>
+    <div class="lesson-btn" data-lesson="8" onclick="toggleLesson('8',this)">8과</div>
+    <div class="lesson-btn" data-lesson="all" onclick="toggleLesson('all',this)">전체</div>
+  </div>
+
+  <div class="section-label">퀴즈 유형</div>
+  <div class="type-grid">
+    <div class="type-card selected" data-type="A" style="--type-color:#8b80ff" onclick="toggleType('A',this)">
+      <div class="type-badge">TYPE A</div><div class="type-check">✓</div>
+      <div class="type-name">뜻 → 단어</div><div class="type-desc">한국어 뜻 보고 영단어 찾기</div>
+    </div>
+    <div class="type-card selected" data-type="B" style="--type-color:#ff6584" onclick="toggleType('B',this)">
+      <div class="type-badge" style="color:#ff6584">TYPE B</div><div class="type-check">✓</div>
+      <div class="type-name">단어 → 뜻</div><div class="type-desc">영단어 보고 한국어 뜻 찾기</div>
+    </div>
+    <div class="type-card" data-type="C" style="--type-color:#ffd700" onclick="toggleType('C',this)">
+      <div class="type-badge" style="color:#ffd700">TYPE C</div><div class="type-check">✓</div>
+      <div class="type-name">영영풀이</div><div class="type-desc">영단어 보고 영어 정의 찾기</div>
+    </div>
+  </div>
+
+  <div class="section-label">문제 수</div>
+  <div class="count-row">
+    <div class="count-btn" onclick="selectCount(10,this)">10문제</div>
+    <div class="count-btn active" onclick="selectCount(20,this)">20문제</div>
+    <div class="count-btn" onclick="selectCount(30,this)">30문제</div>
+    <div class="count-btn" onclick="selectCount(0,this)">전체</div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">▶ 퀴즈 시작</button>
+  <button class="retry-home-btn" id="retry-home-btn" onclick="startRetry()" style="display:none">
+    🔖 오답 재시험 (<span id="retry-count">0</span>개)
+  </button>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="quiz-meta">
+      <button onclick="goHome()" style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;padding:5px 12px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;">← 홈</button>
+      <div class="quiz-type-badge" id="quiz-type-label">TYPE A</div>
+      <div class="quiz-progress-text"><span id="q-current">1</span> / <span id="q-total">20</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div class="word-card">
+    <div class="word-lesson-tag"><span class="lesson-dot"></span><span id="q-lesson-tag">1과</span></div>
+    <div class="word-main" id="q-word">word</div>
+    <div class="word-pos" id="q-pos"></div>
+    <div class="word-sub" id="q-sub"></div>
+    <button class="speak-btn" onclick="speakWord()" id="speak-btn">🔊 <span>듣기</span></button>
+  </div>
+  <div class="choices" id="choices-container"></div>
+  <div class="feedback-bar" id="feedback-bar"></div>
+  <button class="next-btn" id="next-btn" onclick="nextQuestion()">다음 문제 →</button>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="result-hero" id="result-hero">
+    <div class="result-score" id="result-score">0%</div>
+    <div class="result-label">정답률</div>
+    <div class="result-grade" id="result-grade"></div>
+  </div>
+  <div class="result-stats">
+    <div class="result-stat"><div class="result-stat-num g" id="res-correct">0</div><div class="result-stat-label">정답</div></div>
+    <div class="result-stat"><div class="result-stat-num r" id="res-wrong">0</div><div class="result-stat-label">오답</div></div>
+    <div class="result-stat"><div class="result-stat-num b" id="res-total">0</div><div class="result-stat-label">총 문제</div></div>
+  </div>
+  <div class="section-label" id="wrong-section-label" style="display:none">오답 단어</div>
+  <div id="wrong-list"></div>
+  <div class="result-actions">
+    <button class="btn-primary" onclick="startQuiz()">🔄 다시 풀기</button>
+    <button class="btn-retry" id="retry-result-btn" onclick="startRetry()" style="display:none">🔖 오답만 다시</button>
+    <button class="btn-secondary" onclick="goHome()">← 홈으로</button>
+  </div>
+</div>
+
+<div class="footer">ABSOLUTE 영어 · <span>앱솔루트 전문 단과학원</span> · 결과로 증명하는 압도적 실력</div>
+
+<script>
+const WORDS=[
+{l:"1과",w:"nice",p:"a.",m:"좋은",d:"pleasant and kind; giving a good feeling"},
+{l:"1과",w:"meet",p:"v.",m:"만나다",d:"to come together with someone for the first time"},
+{l:"1과",w:"like",p:"v.",m:"좋아하다",d:"to enjoy something or find it pleasant"},
+{l:"1과",w:"badminton",p:"n.",m:"배드민턴",d:"a sport played with a net and light rackets"},
+{l:"1과",w:"soccer",p:"n.",m:"축구",d:"a sport where two teams kick a ball into a goal"},
+{l:"1과",w:"love",p:"v.",m:"매우 좋아하다",d:"to like or desire something very much"},
+{l:"1과",w:"play",p:"v.",m:"연주하다; 경기하다",d:"to perform music or take part in a sport"},
+{l:"1과",w:"guitar",p:"n.",m:"기타",d:"a musical instrument with strings that you pluck or strum"},
+{l:"1과",w:"band",p:"n.",m:"밴드",d:"a group of musicians who play music together"},
+{l:"1과",w:"favorite",p:"a.",m:"가장 좋아하는",d:"liked more than all others of the same kind"},
+{l:"1과",w:"subject",p:"n.",m:"과목",d:"something that you study at school"},
+{l:"1과",w:"math",p:"n.",m:"수학",d:"the study of numbers, shapes, and calculations"},
+{l:"1과",w:"club",p:"n.",m:"동아리",d:"a group of people who share an interest or activity together"},
+{l:"1과",w:"join",p:"v.",m:"가입하다",d:"to become a member of a group or organization"},
+{l:"1과",w:"draw",p:"v.",m:"그리다",d:"to make a picture with a pen or pencil"},
+{l:"1과",w:"lunch",p:"n.",m:"점심",d:"a meal eaten in the middle of the day"},
+{l:"1과",w:"vegetable",p:"n.",m:"채소, 야채",d:"a plant or part of a plant used as food"},
+{l:"1과",w:"menu",p:"n.",m:"식단표, 메뉴",d:"a list of the foods that may be ordered at a restaurant"},
+{l:"1과",w:"tomorrow",p:"n.",m:"내일",d:"the day after today"},
+{l:"1과",w:"exciting",p:"a.",m:"신나는, 흥미진진한",d:"making you feel very happy and interested"},
+{l:"1과",w:"drum",p:"n.",m:"드럼, 북",d:"a musical instrument you hit with sticks to make sound"},
+{l:"1과",w:"song",p:"n.",m:"노래",d:"a piece of music with words that you sing"},
+{l:"1과",w:"great",p:"a.",m:"멋진, 훌륭한",d:"very good; excellent"},
+{l:"1과",w:"country",p:"n.",m:"나라",d:"an area of land with its own government"},
+{l:"1과",w:"team",p:"n.",m:"팀",d:"a group of people who play a game or sport together against another group"},
+{l:"1과",w:"dance",p:"v.",m:"춤추다",d:"to move your body to the rhythm of music"},
+{l:"1과",w:"strong",p:"a.",m:"강한, 강력한",d:"powerful; having a lot of strength"},
+{l:"1과",w:"live",p:"v.",m:"살다",d:"to have your home somewhere"},
+{l:"1과",w:"sunlight",p:"n.",m:"햇빛, 햇살",d:"the light that comes from the sun"},
+{l:"1과",w:"special",p:"a.",m:"특별한",d:"different from what is normal, especially in a good way"},
+{l:"1과",w:"rule",p:"n.",m:"규칙",d:"something you have to follow"},
+{l:"1과",w:"hat",p:"n.",m:"모자",d:"a piece of clothing that you wear on your head"},
+{l:"1과",w:"outside",p:"adv.",m:"밖에(서)",d:"not inside a building"},
+{l:"1과",w:"without",p:"prep.",m:"~없이",d:"not having something"},
+{l:"2과",w:"wrong",p:"a.",m:"잘못된",d:"not correct or not right"},
+{l:"2과",w:"tired",p:"a.",m:"지친",d:"feeling that you need to rest or sleep"},
+{l:"2과",w:"sad",p:"a.",m:"슬픈",d:"feeling unhappy or wanting to cry"},
+{l:"2과",w:"try",p:"v.",m:"시도하다",d:"to attempt to do something"},
+{l:"2과",w:"find",p:"v.",m:"찾다",d:"to discover something or someone after looking"},
+{l:"2과",w:"lose",p:"v.",m:"잃다",d:"to be unable to find something"},
+{l:"2과",w:"worried",p:"a.",m:"걱정스러운",d:"full of fear or bad thoughts about something"},
+{l:"2과",w:"visit",p:"v.",m:"방문하다",d:"to go to see and spend time with someone"},
+{l:"2과",w:"energy",p:"n.",m:"에너지",d:"the strength and ability to do active things"},
+{l:"2과",w:"eat",p:"v.",m:"먹다",d:"to put food into the mouth and chew and swallow it"},
+{l:"2과",w:"breakfast",p:"n.",m:"아침 식사",d:"the first meal of the day eaten in the morning"},
+{l:"2과",w:"enough",p:"a.",m:"충분한",d:"as much or as many as needed"},
+{l:"2과",w:"sleep",p:"n./v.",m:"잠; 잠을 자다",d:"the time to rest your body at night"},
+{l:"2과",w:"important",p:"a.",m:"중요한",d:"having great value or needing attention"},
+{l:"2과",w:"hour",p:"n.",m:"시간",d:"a period of sixty minutes"},
+{l:"2과",w:"pain",p:"n.",m:"통증, 아픔",d:"a bad feeling in part of your body when sick or hurt"},
+{l:"2과",w:"neck",p:"n.",m:"목",d:"the part of the body between the head and the shoulders"},
+{l:"2과",w:"bend",p:"v.",m:"구부리다",d:"to move part of the body so it is not straight"},
+{l:"2과",w:"heavy",p:"a.",m:"무거운",d:"having a lot of weight"},
+{l:"2과",w:"hurt",p:"v.",m:"아프다",d:"to cause pain or feel pain"},
+{l:"2과",w:"dry",p:"a.",m:"건조한, 마른",d:"without water or moisture; not wet"},
+{l:"2과",w:"painful",p:"a.",m:"아픈, 고통스러운",d:"causing or feeling strong pain"},
+{l:"2과",w:"smartphone",p:"n.",m:"스마트폰",d:"a mobile phone that can connect to the internet and work like a small computer"},
+{l:"2과",w:"send",p:"v.",m:"보내다",d:"to give a message to someone"},
+{l:"2과",w:"mirror",p:"n.",m:"거울",d:"a piece of special glass that you can look at yourself in"},
+{l:"2과",w:"always",p:"adv.",m:"항상",d:"at all times; every time"},
+{l:"2과",w:"ahead",p:"adv.",m:"앞으로, 앞에",d:"in or toward the front"},
+{l:"2과",w:"sometimes",p:"adv.",m:"때때로",d:"at some times but not always"},
+{l:"2과",w:"worry",p:"v.",m:"걱정하다",d:"to be anxious or unhappy about something"},
+{l:"2과",w:"tip",p:"n.",m:"조언",d:"a piece of advice or useful information"},
+{l:"2과",w:"hold",p:"v.",m:"들고 있다, 잡고 있다",d:"to keep something in your hand"},
+{l:"2과",w:"stretch",p:"v.",m:"뻗다, 늘리다",d:"to spread out your arms, legs, or body as far as possible"},
+{l:"2과",w:"rest",p:"v.",m:"쉬다",d:"to stop an activity to get energy back"},
+{l:"2과",w:"safe",p:"a.",m:"안전한",d:"not in danger; free from risk"},
+{l:"2과",w:"healthy",p:"a.",m:"건강한",d:"in good health or good for the body"},
+{l:"3과",w:"want",p:"v.",m:"원하다, 바라다",d:"to desire or wish for something"},
+{l:"3과",w:"future",p:"n.",m:"장래, 미래",d:"the period of time that will come after the present"},
+{l:"3과",w:"interested",p:"a.",m:"관심이 있는",d:"wanting to give your attention to something and discover more about it"},
+{l:"3과",w:"chef",p:"n.",m:"요리사",d:"a skilled cook, especially the main cook in a hotel or restaurant"},
+{l:"3과",w:"luck",p:"n.",m:"운",d:"good things that happen to you by chance"},
+{l:"3과",w:"sure",p:"a.",m:"확신하는",d:"not having any doubt about something"},
+{l:"3과",w:"sick",p:"a.",m:"아픈",d:"having a problem with your health"},
+{l:"3과",w:"job",p:"n.",m:"직업",d:"the work that a person does regularly for money"},
+{l:"3과",w:"difficult",p:"a.",m:"어려운",d:"not easy to do or understand"},
+{l:"3과",w:"hidden",p:"a.",m:"숨은, 숨겨진",d:"not seen or known"},
+{l:"3과",w:"hero",p:"n.",m:"영웅",d:"a person who does something brave or helps others"},
+{l:"3과",w:"carefully",p:"adv.",m:"주의 깊게",d:"in a way that shows you are paying attention"},
+{l:"3과",w:"decision",p:"n.",m:"결정",d:"a choice you make after thinking"},
+{l:"3과",w:"voice",p:"n.",m:"목소리",d:"the sound from your mouth when you speak or sing"},
+{l:"3과",w:"loud",p:"a.",m:"(소리가) 큰",d:"having a lot of sound or noise"},
+{l:"3과",w:"hear",p:"v.",m:"듣다",d:"to notice sound with your ears"},
+{l:"3과",w:"fair",p:"a.",m:"공정한",d:"treating people in a right and equal way"},
+{l:"3과",w:"need",p:"v.",m:"~을 필요로 하다",d:"to have to have something or someone"},
+{l:"3과",w:"practice",p:"v.",m:"연습하다",d:"to do something again and again to become better at it"},
+{l:"3과",w:"throw",p:"v.",m:"던지다",d:"to make something fly through the air with your hand"},
+{l:"3과",w:"catch",p:"v.",m:"잡다",d:"to take and hold something moving through the air"},
+{l:"3과",w:"collect",p:"v.",m:"~을 모으다",d:"to get things from different places and bring them together"},
+{l:"3과",w:"data",p:"n.",m:"자료, 데이터",d:"information or facts collected together"},
+{l:"3과",w:"useful",p:"a.",m:"유용한",d:"helping to do or achieve something"},
+{l:"3과",w:"fact",p:"n.",m:"사실",d:"a true piece of information"},
+{l:"3과",w:"suit",p:"n.",m:"의상",d:"a set of clothes for a special use or event"},
+{l:"4과",w:"favor",p:"n.",m:"호의, 친절",d:"a helpful and kind act for someone"},
+{l:"4과",w:"open",p:"v.",m:"열다",d:"to move a door or window into a position that is no longer closed"},
+{l:"4과",w:"mail",p:"v.",m:"(우편으로) 부치다",d:"to send a letter or box by post"},
+{l:"4과",w:"letter",p:"n.",m:"편지",d:"paper with words that give a message to someone"},
+{l:"4과",w:"order",p:"v.",m:"주문하다",d:"to ask for food or goods at a store or restaurant"},
+{l:"4과",w:"library",p:"n.",m:"도서관",d:"a place with many books for people to borrow"},
+{l:"4과",w:"volunteer",p:"v.",m:"자원봉사를 하다",d:"to do work without being paid"},
+{l:"4과",w:"village",p:"n.",m:"마을",d:"a small town in the countryside"},
+{l:"4과",w:"forest",p:"n.",m:"숲",d:"a large area of land with many trees"},
+{l:"4과",w:"animal",p:"n.",m:"동물",d:"a living creature like a dog, cat, or elephant"},
+{l:"4과",w:"elephant",p:"n.",m:"코끼리",d:"a very big animal with a long nose"},
+{l:"4과",w:"food",p:"n.",m:"음식",d:"a source of energy for people or animals"},
+{l:"4과",w:"farm",p:"n.",m:"농장",d:"an area of land used for growing crops or keeping animals"},
+{l:"4과",w:"tell",p:"v.",m:"말하다",d:"to say something to a person"},
+{l:"4과",w:"stop",p:"v.",m:"멈추게 하다",d:"to prevent someone from doing something"},
+{l:"4과",w:"noise",p:"n.",m:"소리, 소음",d:"a loud or unpleasant sound"},
+{l:"4과",w:"scared",p:"a.",m:"겁먹은, 무서워하는",d:"afraid of something"},
+{l:"4과",w:"dangerous",p:"a.",m:"위험한",d:"able or likely to harm or kill you"},
+{l:"4과",w:"hungry",p:"a.",m:"배고픈",d:"in need of food"},
+{l:"4과",w:"plant",p:"v.",m:"심다",d:"to put a seed or plant in the ground"},
+{l:"4과",w:"rice",p:"n.",m:"벼",d:"a grain that is a staple food throughout Asia"},
+{l:"4과",w:"grow",p:"v.",m:"자라다",d:"to become larger in size"},
+{l:"4과",w:"quickly",p:"adv.",m:"빨리",d:"in a short time"},
+{l:"4과",w:"present",p:"n.",m:"선물",d:"something given to someone as a gift"},
+{l:"4과",w:"happy",p:"a.",m:"행복한",d:"feeling pleased and content"},
+{l:"4과",w:"neighbor",p:"n.",m:"이웃",d:"a person who lives near you"},
+{l:"5과",w:"trip",p:"n.",m:"여행",d:"a journey to a place"},
+{l:"5과",w:"weekend",p:"n.",m:"주말",d:"Saturday and Sunday, the two days when people do not work or study"},
+{l:"5과",w:"plan",p:"n.",m:"계획",d:"a decision about what you will do in the future"},
+{l:"5과",w:"hike",p:"v.",m:"등산하다",d:"to take a long walk in the mountains"},
+{l:"5과",w:"push",p:"v.",m:"밀다",d:"to move someone or something by pressing with your hands"},
+{l:"5과",w:"shake",p:"v.",m:"흔들리다",d:"to move suddenly from side to side or up and down"},
+{l:"5과",w:"scary",p:"a.",m:"무서운",d:"frightening; making you feel afraid"},
+{l:"5과",w:"delicious",p:"a.",m:"맛있는",d:"having a very pleasant taste or smell"},
+{l:"5과",w:"wave",p:"n.",m:"파도, 물결",d:"a line of high water on the sea or a lake"},
+{l:"5과",w:"laugh",p:"v.",m:"(소리를 내어) 웃다",d:"to smile and make sounds because something is funny"},
+{l:"5과",w:"sunrise",p:"n.",m:"해돋이, 일출",d:"the time when the sun comes up in the morning"},
+{l:"5과",w:"early",p:"adv.",m:"일찍",d:"before the usual or expected time"},
+{l:"5과",w:"dark",p:"a.",m:"어두운",d:"with no light or not much light"},
+{l:"5과",w:"turn",p:"v.",m:"(상태로) 변하다",d:"to change to a different condition"},
+{l:"5과",w:"rise",p:"v.",m:"(해·달이) 뜨다",d:"to move upwards; to go up"},
+{l:"5과",w:"wish",p:"n.",m:"소원",d:"a desire to do or have something"},
+{l:"5과",w:"lighthouse",p:"n.",m:"등대",d:"a tall building with a flashing light to guide ships at sea"},
+{l:"5과",w:"observatory",p:"n.",m:"전망대",d:"a special building to watch the moon, stars, and weather"},
+{l:"5과",w:"steep",p:"a.",m:"가파른",d:"rising or falling at a sharp angle"},
+{l:"5과",w:"view",p:"n.",m:"경치",d:"a sight of attractive natural scenery"},
+{l:"5과",w:"ocean",p:"n.",m:"대양, 바다",d:"a very large area of sea"},
+{l:"5과",w:"shine",p:"v.",m:"비추다",d:"to point a light somewhere; to give out light"},
+{l:"5과",w:"moment",p:"n.",m:"순간",d:"an exact point in time"},
+{l:"5과",w:"wonderful",p:"a.",m:"훌륭한",d:"very good, pleasant, or a lot of fun"},
+{l:"5과",w:"remember",p:"v.",m:"기억하다",d:"to have an image in your memory of something from the past"},
+{l:"6과",w:"traditional",p:"a.",m:"전통적인",d:"from the past that people have used or done for a long time"},
+{l:"6과",w:"clothing",p:"n.",m:"옷, 의류",d:"the things that people wear"},
+{l:"6과",w:"beautiful",p:"a.",m:"아름다운",d:"very attractive and pleasing to look at"},
+{l:"6과",w:"culture",p:"n.",m:"문화",d:"the way people live, eat, dress, and think"},
+{l:"6과",w:"booth",p:"n.",m:"부스, 전시장",d:"a small place for selling or showing things"},
+{l:"6과",w:"wear",p:"v.",m:"입다",d:"to have clothes on your body"},
+{l:"6과",w:"island",p:"n.",m:"섬",d:"an area of land with water all around it"},
+{l:"6과",w:"enjoy",p:"v.",m:"즐기다",d:"to get pleasure from something"},
+{l:"6과",w:"famous",p:"a.",m:"유명한",d:"known by very many people"},
+{l:"6과",w:"salad",p:"n.",m:"샐러드",d:"a cold dish made from vegetables or fruits, usually mixed with sauce"},
+{l:"6과",w:"mean",p:"v.",m:"의미하다",d:"to have a particular meaning; to show or explain something"},
+{l:"6과",w:"cut",p:"v.",m:"자르다",d:"to make into smaller pieces with a sharp tool"},
+{l:"6과",w:"bowl",p:"n.",m:"그릇",d:"a round container for food or drink"},
+{l:"6과",w:"add",p:"v.",m:"추가하다",d:"to put something more with something else"},
+{l:"6과",w:"fresh",p:"a.",m:"신선한",d:"newly made or produced; not old"},
+{l:"6과",w:"colorful",p:"a.",m:"알록달록한",d:"having a lot of different colors"},
+{l:"6과",w:"popular",p:"a.",m:"인기 있는",d:"liked by many people"},
+{l:"6과",w:"dish",p:"n.",m:"요리",d:"a type of food prepared in a particular way"},
+{l:"6과",w:"easy",p:"a.",m:"쉬운",d:"not hard to do; not difficult"},
+{l:"6과",w:"heat",p:"v.",m:"데우다",d:"to make something hot or warm"},
+{l:"6과",w:"dip",p:"v.",m:"살짝 담그다",d:"to put something briefly into a liquid"},
+{l:"6과",w:"spicy",p:"a.",m:"매운",d:"having a hot taste from pepper or spices"},
+{l:"6과",w:"sour",p:"a.",m:"신맛의",d:"having a sharp taste like a lemon"},
+{l:"6과",w:"taste",p:"v.",m:"~한 맛이 나다",d:"to have a particular flavour in your mouth"},
+{l:"6과",w:"tasty",p:"a.",m:"맛있는",d:"having a good and pleasant flavour"},
+{l:"7과",w:"festival",p:"n.",m:"축제",d:"a special event with music, food, or fun activities"},
+{l:"7과",w:"fun",p:"a.",m:"재미있는",d:"enjoyable and making people happy"},
+{l:"7과",w:"photo",p:"n.",m:"사진",d:"a picture made with a camera"},
+{l:"7과",w:"cool",p:"a.",m:"멋진",d:"stylish or impressive in look or feeling"},
+{l:"7과",w:"magic",p:"a.",m:"마술의",d:"done by a magician to surprise and entertain people"},
+{l:"7과",w:"amazing",p:"a.",m:"놀라운",d:"very surprising and hard to believe"},
+{l:"7과",w:"interesting",p:"a.",m:"흥미로운",d:"making people want to know more or pay attention"},
+{l:"7과",w:"same",p:"a.",m:"같은, 동일한",d:"not different in any way"},
+{l:"7과",w:"artist",p:"n.",m:"화가, 예술가",d:"a person who makes art"},
+{l:"7과",w:"paint",p:"v.",m:"그리다",d:"to make a picture with colors and paint"},
+{l:"7과",w:"self-portrait",p:"n.",m:"자화상",d:"a picture of a person made by himself or herself"},
+{l:"7과",w:"famous",p:"a.",m:"유명한",d:"known by many people"},
+{l:"7과",w:"move",p:"v.",m:"이사하다",d:"to change place and go to another place"},
+{l:"7과",w:"expensive",p:"a.",m:"비싼",d:"costing a lot of money"},
+{l:"7과",w:"think",p:"v.",m:"생각하다",d:"to have ideas in your mind"},
+{l:"7과",w:"start",p:"v.",m:"시작하다",d:"to begin something"},
+{l:"7과",w:"different",p:"a.",m:"다른",d:"not the same"},
+{l:"7과",w:"painting",p:"n.",m:"그림",d:"a picture made with paint"},
+{l:"7과",w:"bright",p:"a.",m:"밝은",d:"giving a lot of light or looking full of light"},
+{l:"7과",w:"weak",p:"a.",m:"약한",d:"not strong and not able to do things easily"},
+{l:"7과",w:"terrible",p:"a.",m:"끔찍한",d:"very bad and making people feel afraid or unhappy"},
+{l:"7과",w:"accident",p:"n.",m:"사고",d:"something bad that happens by chance"},
+{l:"7과",w:"stay",p:"v.",m:"머물다",d:"to be in one place for some time"},
+{l:"7과",w:"hospital",p:"n.",m:"병원",d:"a place where sick or hurt people get care"},
+{l:"7과",w:"strong",p:"a.",m:"강한",d:"having great power in the body or mind"},
+{l:"7과",w:"reason",p:"n.",m:"이유",d:"the cause of something"},
+{l:"7과",w:"touch",p:"v.",m:"감동시키다",d:"to make someone feel deep emotion"},
+{l:"7과",w:"heart",p:"n.",m:"마음",d:"the part of a person that feels love or emotions"},
+{l:"8과",w:"touching",p:"a.",m:"감동적인",d:"making you feel warm emotions like love or sadness in a good way"},
+{l:"8과",w:"watch",p:"v.",m:"보다, 관람하다",d:"to look at something for a time and pay attention to it"},
+{l:"8과",w:"volleyball",p:"n.",m:"배구",d:"a game where two teams hit a ball over a net with their hands"},
+{l:"8과",w:"win",p:"v.",m:"이기다",d:"to be better than others in a game and get first place"},
+{l:"8과",w:"ride",p:"v.",m:"타다",d:"to sit on something that moves like a bike and control it"},
+{l:"8과",w:"cover",p:"v.",m:"덮다",d:"to put something over another thing so you cannot see it"},
+{l:"8과",w:"grade",p:"n.",m:"학년",d:"a level in school that shows how many years a student has studied"},
+{l:"8과",w:"ask",p:"v.",m:"묻다",d:"to say something to someone to get information or an answer"},
+{l:"8과",w:"meaning",p:"n.",m:"의미",d:"the idea or message that a word or sign gives"},
+{l:"8과",w:"answer",p:"v.",m:"대답하다",d:"to give a reply to a question or call"},
+{l:"8과",w:"agree",p:"v.",m:"동의하다",d:"to say that you think the same as someone"},
+{l:"8과",w:"street",p:"n.",m:"거리, 도로",d:"a road in a city or town for cars and people to use"},
+{l:"8과",w:"idea",p:"n.",m:"생각, 아이디어",d:"a thought or plan in your mind"},
+{l:"8과",w:"classmate",p:"n.",m:"학급 친구",d:"a student who is in the same class with you"},
+{l:"8과",w:"borrow",p:"v.",m:"빌리다",d:"to take something from someone and give it back later"},
+{l:"8과",w:"real",p:"a.",m:"진짜의, 실제의",d:"actually existing; not imagined or made up"},
+{l:"8과",w:"soon",p:"adv.",m:"곧, 머지않아",d:"in a short time from now"},
+{l:"8과",w:"whole",p:"a.",m:"전체의, 모든",d:"all of something; complete"},
+{l:"8과",w:"pass",p:"v.",m:"(시간이) 흐르다",d:"of time: to go by"},
+{l:"8과",w:"graduate",p:"v.",m:"졸업하다",d:"to complete a course of study at a school"},
+{l:"8과",w:"receive",p:"v.",m:"받다",d:"to get something that someone gives or sends you"},
+{l:"8과",w:"package",p:"n.",m:"소포",d:"a wrapped object sent by post"},
+{l:"8과",w:"dictionary",p:"n.",m:"사전",d:"a book that lists words and their meanings"},
+{l:"8과",w:"believe",p:"v.",m:"믿다",d:"to think something is true"},
+{l:"8과",w:"role",p:"n.",m:"역할",d:"the function or position of someone in a group"},
+{l:"8과",w:"hope",p:"v.",m:"바라다, 희망하다",d:"to want something good to happen"},
+{l:"8과",w:"understand",p:"v.",m:"이해하다",d:"to know the meaning of something"},
+];
+
+
+
+
+let selectedLessons=['1과'],selectedTypes=['A','B'],selectedCount=20;
+let quizWords=[],currentIndex=0,correctCount=0,wrongItems=[],quizCount=0,answered=false,currentQ=null;
+let doneCount=parseInt(localStorage.getItem('abs1_done')||'0');
+let savedWrong=JSON.parse(localStorage.getItem('abs1_wrong')||'[]');
+
+function init(){
+  document.getElementById('stat-total').textContent=WORDS.length;
+  updateStats();
+  if(window.speechSynthesis)window.speechSynthesis.getVoices();
+}
+function updateStats(){
+  document.getElementById('stat-wrong').textContent=savedWrong.length;
+  document.getElementById('stat-done').textContent=doneCount;
+  const rb=document.getElementById('retry-home-btn');
+  if(savedWrong.length>0){rb.style.display='block';document.getElementById('retry-count').textContent=savedWrong.length;}
+  else rb.style.display='none';
+}
+function toggleLesson(val,el){
+  const allLessons=['1과','2과','3과','4과','5과','6과','7과','8과'];
+  if(val==='all'){
+    // 전체 토글: 이미 전체 선택이면 1과만, 아니면 전체
+    const allSelected=allLessons.every(l=>selectedLessons.includes(l));
+    selectedLessons=allSelected?['1과']:[...allLessons];
+  } else {
+    const lesson=val+'과';
+    const idx=selectedLessons.indexOf(lesson);
+    if(idx>=0){
+      if(selectedLessons.length===1)return; // 최소 1개
+      selectedLessons.splice(idx,1);
+    } else {
+      selectedLessons.push(lesson);
+    }
+  }
+  // 버튼 UI 업데이트
+  document.querySelectorAll('.lesson-btn').forEach(b=>{
+    const v=b.dataset.lesson;
+    if(v==='all'){
+      b.classList.toggle('active',allLessons.every(l=>selectedLessons.includes(l)));
+    } else {
+      b.classList.toggle('active',selectedLessons.includes(v+'과'));
+    }
+  });
+}
+function toggleType(t,el){
+  const idx=selectedTypes.indexOf(t);
+  if(idx>=0){if(selectedTypes.length===1)return;selectedTypes.splice(idx,1);el.classList.remove('selected');}
+  else{selectedTypes.push(t);el.classList.add('selected');}
+}
+function selectCount(n,el){
+  selectedCount=n;
+  document.querySelectorAll('.count-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+function getFiltered(){
+  return WORDS.filter(w=>selectedLessons.includes(w.l));
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function buildQ(words){
+  let pool=[];
+  words.forEach(w=>{
+    selectedTypes.forEach(t=>{
+      if(t==='C'&&!w.d)return;
+      pool.push({word:w,type:t});
+    });
+  });
+  pool=shuffle(pool);
+  if(selectedCount>0)pool=pool.slice(0,selectedCount);
+  return pool;
+}
+function genChoices(q,all){
+  const{word,type}=q;
+  let correct,getVal,pool;
+  if(type==='A'){correct=word.w;getVal=w=>w.w;pool=all.filter(w=>w.w!==word.w);}
+  else if(type==='B'){correct=word.m;getVal=w=>w.m;pool=all.filter(w=>w.w!==word.w);}
+  else{correct=word.d;getVal=w=>w.d;pool=all.filter(w=>w.w!==word.w&&w.d);}
+  const shuffled=shuffle(pool);
+  const wrongs=[],seen=new Set([correct]);
+  for(const w of shuffled){const v=getVal(w);if(v&&!seen.has(v)){seen.add(v);wrongs.push(v);}if(wrongs.length>=3)break;}
+  while(wrongs.length<3)wrongs.push('—');
+  return{choices:shuffle([correct,...wrongs]),correct};
+}
+function startQuiz(){
+  const f=getFiltered();
+  if(f.length<4){alert('단어 수가 부족합니다. 다른 과를 선택해 주세요.');return;}
+  quizWords=buildQ(f);
+  if(!quizWords.length){alert('선택한 유형에 해당하는 단어가 없습니다.');return;}
+  quizCount=quizWords.length;currentIndex=0;correctCount=0;wrongItems=[];
+  showScreen('screen-quiz');renderQ();
+}
+function startRetry(){
+  if(!savedWrong.length)return;
+  const rw=WORDS.filter(w=>savedWrong.find(s=>s.w===w.w&&s.l===w.l));
+  if(!rw.length)return;
+  let pool=[];
+  rw.forEach(w=>{selectedTypes.forEach(t=>{if(t==='C'&&!w.d)return;pool.push({word:w,type:t});});});
+  if(!pool.length)rw.forEach(w=>['A','B'].forEach(t=>pool.push({word:w,type:t})));
+  quizWords=shuffle(pool);quizCount=quizWords.length;currentIndex=0;correctCount=0;wrongItems=[];
+  showScreen('screen-quiz');renderQ();
+}
+function renderQ(){
+  answered=false;
+  const q=quizWords[currentIndex];currentQ=q;
+  const{word,type}=q;
+  const allPool=getFiltered().length>10?getFiltered():WORDS;
+  const{choices,correct}=genChoices(q,allPool);
+  document.getElementById('progress-fill').style.width=(currentIndex/quizCount*100)+'%';
+  document.getElementById('q-current').textContent=currentIndex+1;
+  document.getElementById('q-total').textContent=quizCount;
+  const tc={A:'#8b80ff',B:'#ff6584',C:'#ffd700'};
+  const tl={A:'TYPE A · 뜻→단어',B:'TYPE B · 단어→뜻',C:'TYPE C · 영영풀이'};
+  const badge=document.getElementById('quiz-type-label');
+  badge.textContent=tl[type];badge.style.color=tc[type];badge.style.background=tc[type]+'25';badge.style.borderColor=tc[type]+'50';
+  document.getElementById('q-lesson-tag').textContent=word.l;
+  const we=document.getElementById('q-word'),pe=document.getElementById('q-pos'),se=document.getElementById('q-sub');
+  if(type==='A'){
+    we.textContent=word.m;we.style.fontFamily="'Noto Sans KR',sans-serif";we.style.fontSize='19px';
+    pe.textContent=word.p;se.textContent='→ 영단어는?';
+    document.getElementById('speak-btn').style.display='none';
+  }else{
+    we.textContent=word.w;we.style.fontFamily="'Space Mono',monospace";we.style.fontSize='24px';
+    pe.textContent=word.p;se.textContent=type==='B'?'→ 뜻은?':'→ 올바른 영어 뜻풀이는?';
+    document.getElementById('speak-btn').style.display='inline-flex';
+  }
+  const c=document.getElementById('choices-container');c.innerHTML='';
+  const nums=['①','②','③','④'];
+  choices.forEach((ch,i)=>{
+    const btn=document.createElement('button');btn.className='choice-btn';
+    btn.innerHTML=`<span class="choice-num">${nums[i]}</span>${ch}`;
+    btn.dataset.value=ch;btn.onclick=()=>pick(btn,ch,correct,word);
+    c.appendChild(btn);
+  });
+  document.getElementById('feedback-bar').classList.remove('show','correct','wrong');
+  document.getElementById('next-btn').classList.remove('show');
+}
+function pick(btn,val,correct,word){
+  if(answered)return;answered=true;
+  document.querySelectorAll('.choice-btn').forEach(b=>{b.classList.add('disabled');if(b.dataset.value===correct)b.classList.add('correct');});
+  const fb=document.getElementById('feedback-bar');
+  if(val===correct){btn.classList.add('correct');fb.textContent='✓ 정답! '+word.w+' — '+word.m;fb.className='feedback-bar show correct';correctCount++;}
+  else{btn.classList.add('wrong');fb.textContent='✗ 오답 — 정답: '+correct;fb.className='feedback-bar show wrong';wrongItems.push(word);addWrong(word);}
+  document.getElementById('next-btn').classList.add('show');
+}
+function nextQuestion(){currentIndex++;if(currentIndex>=quizCount)showResult();else{renderQ();window.scrollTo(0,0);}}
+function speakWord(){
+  if(!currentQ)return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(currentQ.word.w);
+  u.lang='en-US';u.rate=0.85;u.pitch=1;
+  const vs=window.speechSynthesis.getVoices();
+  const v=vs.find(v=>v.lang.startsWith('en')&&v.name.includes('Female'))||vs.find(v=>v.lang.startsWith('en-US'))||vs.find(v=>v.lang.startsWith('en'));
+  if(v)u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+function showResult(){
+  doneCount++;localStorage.setItem('abs1_done',doneCount);updateStats();
+  const pct=Math.round(correctCount/quizCount*100);
+  document.getElementById('result-score').textContent=pct+'%';
+  document.getElementById('res-correct').textContent=correctCount;
+  document.getElementById('res-wrong').textContent=quizCount-correctCount;
+  document.getElementById('res-total').textContent=quizCount;
+  let g='';
+  if(pct===100)g='🏆 완벽해요!';else if(pct>=90)g='🌟 훌륭해요!';
+  else if(pct>=80)g='👍 잘했어요!';else if(pct>=70)g='💪 조금만 더!';else g='📚 복습이 필요해요';
+  document.getElementById('result-grade').textContent=g;
+  const ul=document.getElementById('wrong-list');ul.innerHTML='';
+  const wl=document.getElementById('wrong-section-label');
+  if(wrongItems.length>0){
+    wl.style.display='block';
+    const seen=new Set();
+    wrongItems.forEach(w=>{
+      const k=w.l+w.w;if(seen.has(k))return;seen.add(k);
+      const d=document.createElement('div');d.className='wrong-item';
+      d.innerHTML=`<div class="wrong-word">${w.w} <span style="font-size:10px;color:var(--muted)">[${w.l}]</span></div><div class="wrong-meaning">${w.p} ${w.m}</div>`;
+      ul.appendChild(d);
+    });
+  }else wl.style.display='none';
+  document.getElementById('retry-result-btn').style.display=savedWrong.length>0?'block':'none';
+  showScreen('screen-result');
+}
+function addWrong(w){
+  if(!savedWrong.find(s=>s.w===w.w&&s.l===w.l)){savedWrong.push({w:w.w,l:w.l});localStorage.setItem('abs1_wrong',JSON.stringify(savedWrong));}
+}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goHome(){showScreen('screen-home');updateStats();}
+if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+init();
+</script>
+</body>
+</html>
